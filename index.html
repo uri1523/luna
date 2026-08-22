@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#060713">
+
+    <title>LUNA ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="stars stars-one"></div>
+        <div class="stars stars-two"></div>
+        <div class="moon"></div>
+        <div class="ambient-glow"></div>
+    </div>
+
+    <!-- PARTICULES -->
+    <canvas id="fx"></canvas>
+
+    <!-- CONTROLE MUSIQUE -->
+    <button
+        id="musicToggle"
+        class="music-toggle"
+        aria-label="Activer ou désactiver la musique"
+    >
+        ♪
+    </button>
+
+
+    <!-- ========================= -->
+    <!-- SCENE 1 -->
+    <!-- ========================= -->
+
+    <main id="sceneIntro" class="scene active">
+
+        <section class="glass-card intro-card">
+
+            <span class="eyebrow">
+                Nuit claire
+            </span>
+
+            <h1>
+                Hey nounours
+                <span class="heart">❤️</span>
+            </h1>
+
+            <p class="intro-message">
+                J'ai un truc pour toi...
+            </p>
+
+            <p class="hint">
+                Appuie sur le bouton pour continuer.
+            </p>
+
+            <button
+                id="continueBtn"
+                class="button primary-button"
+            >
+                CONTINUER
+                <span>→</span>
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- SCENE 2 : QUESTION -->
+    <!-- ========================= -->
+
+    <main id="sceneQuestion" class="scene">
+
+        <section class="glass-card question-card">
+
+            <span class="eyebrow">
+                Avant de continuer...
+            </span>
+
+            <h2>
+                Je voulais savoir...
+            </h2>
+
+            <p class="question-text">
+                M'aimes-tu ?
+                <span class="heart">❤️</span>
+            </p>
+
+            <div
+                id="choices"
+                class="choices"
+            >
+
+                <button
+                    id="yesBtn"
+                    class="button yes-button"
+                >
+                    ❤️ OUI
+                </button>
+
+                <button
+                    id="noBtn"
+                    class="button no-button"
+                >
+                    💔 NON
+                </button>
+
+            </div>
+
+            <p
+                id="taunt"
+                class="taunt"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- SCENE 3 : DECLARATION -->
+    <!-- ========================= -->
+
+    <main id="sceneDeclaration" class="scene">
+
+        <section class="glass-card declaration-card">
+
+            <div class="declaration-glow"></div>
+
+            <div
+                id="declarationText"
+                class="declaration-text"
+            ></div>
+
+            <button
+                id="finalBtn"
+                class="button final-button hidden"
+            >
+                JE T'AIME DOUDOU ❤️❤️
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- SCENE 4 : PHOTO -->
+    <!-- ========================= -->
+
+    <main id="scenePhoto" class="scene">
+
+        <section class="photo-scene">
+
+            <div class="photo-frame">
+
+                <img
+                    src="asset/images/photo-finale.jpg.jpeg"
+                    alt="Pour toi, mon doudou"
+                    id="finalPhoto"
+                >
+
+            </div>
+
+            <div class="photo-text">
+
+                <p>
+                    Pour toi, mon doudou.
+                    <span>❤️</span>
+                </p>
+
+                <strong>
+                    Je t'aime.
+                </strong>
+
+                <small>
+                    Toi et moi, c'est à vie.
+                </small>
+
+            </div>
+
+
+            <!-- LE DERNIER PETIT PIÈGE -->
+
+            <div
+                id="lastThing"
+                class="last-thing hidden"
+            >
+
+                <p>
+                    Juste un dernier truc...
+                </p>
+
+                <button
+                    id="lastBtn"
+                    class="button last-button"
+                >
+                    APPUIE ICI ❤️
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- SCENE 5 : MESSAGE VOCAL -->
+    <!-- ========================= -->
+
+    <main id="sceneVoice" class="scene">
+
+        <section class="glass-card voice-card">
+
+            <div class="voice-symbol">
+                ♡
+            </div>
+
+            <span class="eyebrow">
+                Un dernier truc...
+            </span>
+
+            <h2>
+                Écoute-moi.
+            </h2>
+
+            <p class="voice-intro">
+                J'avais encore quelque chose à te dire.
+            </p>
+
+            <div class="audio-box">
+
+                <div class="audio-icon">
+                    🎧
+                </div>
+
+                <p>
+                    Un message rien que pour toi.
+                </p>
+
+                <audio
+                    id="voiceMessage"
+                    controls
+                    preload="metadata"
+                >
+                    <source
+                        src="asset/audio/message.mp4"
+                        type="audio/mpeg"
+                    >
+
+                    Ton navigateur ne supporte pas l'audio.
+                </audio>
+
+            </div>
+
+            <p class="voice-footer">
+                ❤️
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- AUDIO DE FOND -->
+    <!-- ========================= -->
+
+    <audio
+        id="bgm"
+        loop
+        preload="auto"
+    >
+        <source
+            src="asset/audio/WhatsApp Audio 2026-08-20 at 01.16.13.mpeg"
+            type="audio/mpeg"
+        >
+    </audio>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

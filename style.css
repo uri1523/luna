@@ -1,0 +1,1474 @@
+/* =========================================================
+   LUNA ❤️
+   STYLE COMPLET — DESKTOP + MOBILE + RESPONSIVE
+========================================================= */
+
+:root {
+    --bg1: #060713;
+    --bg2: #0d1024;
+    --bg3: #1b1030;
+
+    --text: #f7f3ff;
+    --muted: #c9c4d8;
+
+    --pink: #ffb7d5;
+    --pink-soft: #ffd8e8;
+    --gold: #d6c48a;
+
+    --glass: rgba(10, 12, 27, 0.52);
+    --glass-light: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.12);
+
+    --shadow:
+        0 25px 80px rgba(0, 0, 0, 0.48);
+
+    --radius: 28px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg1);
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+
+    color: var(--text);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            #1a1d42 0%,
+            var(--bg2) 30%,
+            var(--bg1) 68%,
+            #03040a 100%
+        );
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button,
+input,
+audio {
+    font: inherit;
+}
+
+button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    position: relative;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255,255,255,.045),
+            transparent 38%
+        );
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.stars {
+    position: absolute;
+    inset: -50%;
+
+    pointer-events: none;
+
+    background-repeat: repeat;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.95) 0 1px,
+            transparent 1.5px
+        );
+
+    background-size: 120px 120px;
+
+    animation:
+        starsDrift 150s linear infinite;
+}
+
+.stars-one {
+    opacity: .42;
+}
+
+.stars-two {
+    background-position: 45px 70px;
+    background-size: 180px 180px;
+
+    opacity: .25;
+
+    animation-duration: 220s;
+}
+
+
+/* =========================================================
+   MOON
+========================================================= */
+
+.moon {
+    position: absolute;
+
+    width: 95px;
+    height: 95px;
+
+    left: 7%;
+    bottom: 10%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 32%,
+            rgba(255,255,255,.98),
+            rgba(240,240,255,.78) 38%,
+            rgba(255,255,255,.12) 68%,
+            transparent 72%
+        );
+
+    opacity: .52;
+
+    filter:
+        drop-shadow(
+            0 0 25px rgba(255,255,255,.15)
+        );
+
+    animation:
+        moonFloat 10s ease-in-out infinite;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+}
+
+.moon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    top: 18px;
+    left: 28px;
+
+    border-radius: 50%;
+
+    background: rgba(8,9,20,.25);
+
+    box-shadow:
+        -7px 14px 0 2px rgba(8,9,20,.12);
+}
+
+
+/* =========================================================
+   AMBIENT LIGHT
+========================================================= */
+
+.ambient-glow {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,.055),
+            transparent 40%
+        ),
+
+        radial-gradient(
+            circle at 50% 85%,
+            rgba(255,183,213,.08),
+            transparent 35%
+        );
+
+    opacity: .85;
+}
+
+
+/* =========================================================
+   PARTICLES CANVAS
+========================================================= */
+
+#fx {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+    opacity: .9;
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+.music-toggle {
+    position: fixed;
+
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+
+    z-index: 100;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,.14);
+
+    background:
+        rgba(8,10,22,.42);
+
+    color: var(--text);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: var(--shadow);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+}
+
+.music-toggle:active {
+    transform: scale(.94);
+}
+
+
+/* =========================================================
+   SCENES
+========================================================= */
+
+.scene {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        40px
+        24px
+        40px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: scale(1.015);
+
+    transition:
+        opacity .75s ease,
+        transform .75s ease;
+
+    z-index: 20;
+}
+
+.scene.active {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: scale(1);
+}
+
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
+.glass-card {
+    position: relative;
+
+    width: min(92vw, 600px);
+
+    padding: 34px 28px;
+
+    border-radius: var(--radius);
+
+    border: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: var(--gold);
+
+    font-size: .72rem;
+    font-weight: 600;
+
+    letter-spacing: .18em;
+
+    text-transform: uppercase;
+}
+
+h1,
+h2 {
+    margin: 0;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-weight: 600;
+
+    line-height: .95;
+}
+
+h1 {
+    font-size:
+        clamp(
+            2.8rem,
+            8vw,
+            5rem
+        );
+}
+
+h2 {
+    font-size:
+        clamp(
+            2.2rem,
+            7vw,
+            3.8rem
+        );
+}
+
+.heart {
+    color: var(--pink);
+}
+
+.intro-message {
+    margin:
+        18px
+        0
+        6px;
+
+    color: #eee9f8;
+
+    font-size: 1.15rem;
+}
+
+.hint {
+    margin: 0 0 22px;
+
+    color: var(--muted);
+
+    font-size: .92rem;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.button {
+    position: relative;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    min-width: 145px;
+    min-height: 52px;
+
+    padding:
+        14px
+        22px;
+
+    color: var(--text);
+
+    background:
+        rgba(255,255,255,.08);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.12);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        opacity .3s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px) scale(1.025);
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.18),
+        0 0 35px rgba(255,183,213,.18);
+}
+
+.button:active {
+    transform: scale(.97);
+}
+
+.primary-button {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,183,213,.19),
+            rgba(214,196,138,.11)
+        );
+}
+
+.yes-button {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,183,213,.25),
+            rgba(255,255,255,.07)
+        );
+}
+
+.final-button,
+.last-button {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,183,213,.28),
+            rgba(214,196,138,.14)
+        );
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question-card {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.question-text {
+    margin: 8px 0 4px;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            1.6rem,
+            5vw,
+            2.5rem
+        );
+}
+
+.choices {
+    position: relative;
+
+    width: min(100%, 360px);
+
+    height: 135px;
+
+    margin-top: 10px;
+}
+
+.choices .button {
+    position: absolute;
+
+    top: 38px;
+}
+
+.yes-button {
+    left: 0;
+}
+
+.no-button {
+    right: 0;
+
+    background:
+        rgba(255,255,255,.055);
+}
+
+.taunt {
+    min-height: 1.4em;
+
+    margin: 0;
+
+    color: var(--pink-soft);
+
+    font-size: .95rem;
+}
+
+
+/* =========================================================
+   DECLARATION
+========================================================= */
+
+/*
+   IMPORTANT :
+   Cette scène peut maintenant défiler.
+   C'est indispensable pour le long poème sur téléphone.
+*/
+
+#sceneDeclaration {
+    align-items: flex-start;
+
+    justify-content: center;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding:
+        70px
+        20px
+        70px;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.declaration-card {
+    width: min(92vw, 650px);
+
+    min-height: auto;
+
+    margin:
+        auto
+        0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        50px
+        32px;
+
+    flex-shrink: 0;
+}
+
+.declaration-glow {
+    position: absolute;
+
+    width: min(80vw, 500px);
+    height: min(80vw, 500px);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.14),
+            rgba(255,183,213,.075) 30%,
+            transparent 70%
+        );
+
+    filter: blur(18px);
+
+    animation:
+        declarationPulse 6s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.declaration-text {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(100%, 570px);
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            1.55rem,
+            4.7vw,
+            2.65rem
+        );
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+.declaration-text p {
+    margin:
+        0
+        0
+        18px;
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+.declaration-text p.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.declaration-text p:last-child {
+    margin-top: 22px;
+
+    color: var(--pink-soft);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.final-button {
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   PHOTO SCENE
+========================================================= */
+
+#scenePhoto {
+    align-items: flex-start;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding:
+        35px
+        20px
+        55px;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.photo-scene {
+    width: min(94vw, 720px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin: auto;
+
+    padding-bottom: 30px;
+}
+
+.photo-frame {
+    width: min(92vw, 540px);
+
+    padding: 12px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.15),
+            rgba(255,255,255,.035)
+        );
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.photo-frame img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    border-radius: 21px;
+
+    opacity: 0;
+
+    transform: scale(1.035);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
+    box-shadow:
+        0 0 45px rgba(255,183,213,.11);
+}
+
+.scene.active .photo-frame img {
+    opacity: 1;
+
+    transform: scale(1);
+}
+
+.photo-text {
+    width: 100%;
+
+    margin-top: 14px;
+
+    text-align: center;
+}
+
+.photo-text p,
+.photo-text strong,
+.photo-text small {
+    display: block;
+
+    margin: 7px 0;
+}
+
+.photo-text p,
+.photo-text strong {
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+}
+
+.photo-text p {
+    font-size:
+        clamp(
+            1.35rem,
+            4vw,
+            2rem
+        );
+}
+
+.photo-text strong {
+    font-size:
+        clamp(
+            1.6rem,
+            5vw,
+            2.5rem
+        );
+}
+
+.photo-text small {
+    color: #cec7da;
+
+    font-size: .95rem;
+}
+
+
+/* =========================================================
+   LAST THING
+========================================================= */
+
+.last-thing {
+    width: 100%;
+
+    margin-top: 35px;
+
+    text-align: center;
+
+    animation:
+        lastThingAppear 1s ease both;
+}
+
+.last-thing p {
+    margin: 0 0 14px;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            1.35rem,
+            4vw,
+            1.8rem
+        );
+}
+
+.last-button {
+    min-width: 210px;
+}
+
+
+/* =========================================================
+   VOICE SCENE
+========================================================= */
+
+#sceneVoice {
+    align-items: flex-start;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding:
+        40px
+        20px
+        60px;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.voice-card {
+    width: min(92vw, 580px);
+
+    margin: auto;
+
+    padding:
+        40px
+        28px;
+}
+
+.voice-symbol {
+    margin-bottom: 8px;
+
+    color: var(--pink);
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size: 3rem;
+
+    animation:
+        heartPulse 2.5s ease-in-out infinite;
+}
+
+.voice-intro {
+    margin:
+        18px
+        auto
+        25px;
+
+    max-width: 440px;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+}
+
+.audio-box {
+    width: 100%;
+
+    padding: 22px 18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    border-radius: 22px;
+
+    background:
+        rgba(255,255,255,.045);
+}
+
+.audio-icon {
+    margin-bottom: 8px;
+
+    font-size: 2rem;
+}
+
+.audio-box p {
+    margin: 5px 0 18px;
+
+    color: #eee8f7;
+}
+
+.audio-box audio {
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+}
+
+.voice-footer {
+    margin-top: 22px;
+
+    font-size: 1.8rem;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+.scene::-webkit-scrollbar {
+    width: 5px;
+}
+
+.scene::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scene::-webkit-scrollbar-thumb {
+    background:
+        rgba(255,183,213,.28);
+
+    border-radius: 999px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes starsDrift {
+
+    from {
+        transform:
+            translate3d(0,0,0);
+    }
+
+    to {
+        transform:
+            translate3d(-100px,50px,0);
+    }
+}
+
+@keyframes moonFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+@keyframes declarationPulse {
+
+    0%,
+    100% {
+        transform: scale(.96);
+        opacity: .7;
+    }
+
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+}
+
+@keyframes heartPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes lastThingAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE — ≤ 600px
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .scene {
+        padding:
+            25px
+            14px;
+    }
+
+    .glass-card {
+        width: 100%;
+
+        border-radius: 24px;
+
+        padding:
+            28px
+            18px;
+    }
+
+
+    /* INTRO */
+
+    #sceneIntro,
+    #sceneQuestion {
+        overflow-y: auto;
+
+        align-items: center;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    h1 {
+        font-size:
+            clamp(
+                2.6rem,
+                12vw,
+                4rem
+            );
+    }
+
+    h2 {
+        font-size:
+            clamp(
+                2rem,
+                10vw,
+                3rem
+            );
+    }
+
+
+    /* BUTTONS */
+
+    .button {
+        min-height: 50px;
+
+        padding:
+            13px
+            18px;
+    }
+
+
+    /* QUESTION */
+
+    .choices {
+        width: min(100%, 310px);
+
+        height: 145px;
+    }
+
+    .choices .button {
+        top: 42px;
+    }
+
+
+    /* DECLARATION */
+
+    #sceneDeclaration {
+        align-items: flex-start;
+
+        padding:
+            55px
+            12px
+            55px;
+    }
+
+    .declaration-card {
+        width: 100%;
+
+        padding:
+            32px
+            18px;
+
+        border-radius: 24px;
+    }
+
+    .declaration-text {
+        font-size:
+            clamp(
+                1.45rem,
+                6.2vw,
+                2rem
+            );
+
+        line-height: 1.4;
+    }
+
+    .declaration-text p {
+        margin-bottom: 20px;
+    }
+
+    .final-button {
+        width: min(100%, 330px);
+
+        margin-top: 20px;
+    }
+
+
+    /* PHOTO */
+
+    #scenePhoto {
+        padding:
+            25px
+            12px
+            45px;
+    }
+
+    .photo-scene {
+        width: 100%;
+    }
+
+    .photo-frame {
+        width: 100%;
+
+        padding: 8px;
+
+        border-radius: 24px;
+    }
+
+    .photo-frame img {
+        border-radius: 17px;
+    }
+
+
+    /* LAST */
+
+    .last-thing {
+        margin-top: 28px;
+    }
+
+    .last-button {
+        width: min(100%, 280px);
+    }
+
+
+    /* VOICE */
+
+    #sceneVoice {
+        padding:
+            30px
+            12px
+            50px;
+    }
+
+    .voice-card {
+        width: 100%;
+
+        padding:
+            32px
+            18px;
+    }
+
+    .audio-box {
+        padding:
+            20px
+            12px;
+    }
+
+    .audio-box audio {
+        width: 100%;
+    }
+
+
+    /* MOON */
+
+    .moon {
+        width: 72px;
+        height: 72px;
+
+        left: 5%;
+        bottom: 8%;
+    }
+
+    .music-toggle {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES — ≤ 380px
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .scene {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .glass-card {
+        padding:
+            24px
+            14px;
+    }
+
+    h1 {
+        font-size: 2.45rem;
+    }
+
+    h2 {
+        font-size: 1.95rem;
+    }
+
+    .declaration-text {
+        font-size: 1.32rem;
+
+        line-height: 1.42;
+    }
+
+    .declaration-card {
+        padding:
+            28px
+            14px;
+    }
+
+    .button {
+        min-height: 48px;
+
+        padding:
+            12px
+            15px;
+
+        font-size: .9rem;
+    }
+
+    .choices {
+        width: 100%;
+    }
+
+    .voice-card {
+        padding:
+            28px
+            14px;
+    }
+}
+
+
+/* =========================================================
+   LANDSCAPE MOBILE
+========================================================= */
+
+@media
+(max-height: 600px)
+and (orientation: landscape) {
+
+    .scene {
+        align-items: flex-start;
+
+        overflow-y: auto;
+
+        padding:
+            25px
+            20px
+            35px;
+    }
+
+    #sceneIntro,
+    #sceneQuestion {
+        align-items: flex-start;
+    }
+
+    .glass-card {
+        margin:
+            auto
+            0;
+    }
+
+    #sceneDeclaration,
+    #scenePhoto,
+    #sceneVoice {
+        padding-top: 25px;
+    }
+
+    .declaration-card {
+        margin:
+            0
+            auto;
+    }
+
+    .moon {
+        width: 60px;
+        height: 60px;
+
+        bottom: 5%;
+    }
+}
+
+
+/* =========================================================
+   DESKTOP LARGE
+========================================================= */
+
+@media (min-width: 1000px) {
+
+    .glass-card {
+        padding:
+            42px
+            36px;
+    }
+
+    .declaration-card {
+        width: min(90vw, 680px);
+
+        padding:
+            55px
+            40px;
+    }
+
+    .declaration-text {
+        font-size: 2.7rem;
+    }
+
+    .photo-frame {
+        width: 540px;
+    }
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+    }
+}
